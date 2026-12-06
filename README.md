@@ -161,68 +161,51 @@ REST API для платформы онлайн-обучения на базе *
 ## Структура проекта
 
 ```text
-33_Django_DZ/                       # 33 Корневая директория проекта (платформа онлайн-обучения на DRF с Celery, Redis, celery-beat, Swagger/ReDoc и Stripe)
+coursework_05/                      # Корневая директория курсового проекта «Трекер полезных привычек» (DRF)
 │
-├── config/                         # 30.1 Главная конфигурационная папка проекта Django
-│   ├── __init__.py                 # 33 Инициализация пакета конфигурации проекта и подключение экземпляра celery_app
-│   ├── asgi.py                     # 30.1 Асинхронный интерфейс веб-сервера
-│   ├── celery.py                   # 33 Конфигурация приложения Celery и автоматический поиск задач (autodiscover_tasks)
-│   ├── settings.py                 # 33 Настройки проекта: подключен django_celery_beat, Redis-брокер, SMTP/консольный email-бэкенд и расписание CELERY_BEAT_SCHEDULE
-│   ├── urls.py                     # 32.2 Главный файл маршрутизации (добавлены пути документации /swagger/, /redoc/ и выгрузки схемы /swagger<format>/)
-│   └── wsgi.py                     # 30.1 Синхронный интерфейс веб-сервера
+├── config/                         # Главная конфигурационная папка проекта Django
+│   ├── __init__.py                 # Инициализация пакета конфигурации проекта
+│   ├── asgi.py                     # Асинхронный интерфейс веб-сервера
+│   ├── settings.py                 # Настройки проекта: PostgreSQL из .env, DRF, JWT-авторизация, CORS и кастомный AUTH_USER_MODEL
+│   ├── urls.py                     # Главный файл маршрутизации проекта (подключены админка, users/ и habits/)
+│   └── wsgi.py                     # Синхронный интерфейс веб-сервера
 │
-├── materials/                      # 30.1 Приложение «Учебные материалы» (Курсы, уроки и подписки)
-│   ├── migrations/                 # 33 Папка миграций приложения в базе данных
-│   │   ├── 0001_initial.py                      # 30.1 Начальная миграция создания моделей Course и Lesson
-│   │   ├── 0002_course_owner_lesson_owner.py    # 31 Миграция добавления поля owner в модели Course и Lesson
-│   │   ├── 0003_subscription.py                                                 # 32.1 Миграция создания модели подписки Subscription с уникальным ограничением
-│   │   ├── 0004_course_updated_at_alter_course_id_alter_lesson_id_and_more.py   # 33 Миграция добавления поля updated_at в модель Course для контроля 4-часового интервала рассылки
-│   │   └── __init__.py                                                          # 30.1 Инициализация пакета миграций приложения materials
-│   ├── __init__.py                 # 30.1 Инициализация пакета приложения materials
-│   ├── admin.py                    # 32.1 Регистрация Course, Lesson и Subscription в админке с фильтрацией
-│   ├── apps.py                     # 30.1 Конфигурация приложения materials
-│   ├── models.py                   # 33 Модели БД: Course (с полем updated_at), Lesson и модель подписки Subscription
-│   ├── paginators.py               # 32.1 Класс постраничной пагинации MaterialsPagination (page_size, page_size_query_param, max_page_size)
-│   ├── serializers.py              # 32.1 Сериализаторы DRF: LessonSerializer (с YoutubeValidator) и CourseSerializer (с полем is_subscribed)
-│   ├── tasks.py                    # 33 Асинхронная Celery-задача send_course_update_email для email-рассылки подписчикам об обновлении курса
-│   ├── tests.py                    # 32.1 Автотесты APITestCase (LessonTestCase и SubscriptionTestCase) для проверки CRUD уроков, прав и подписок
-│   ├── urls.py                     # 32.1 Маршруты API (DefaultRouter для курсов, Generic-уроки и эндпоинт подписки courses/subscribe/)
-│   ├── validators.py               # 32.1 Кастомный валидатор YoutubeValidator для проверки ссылок на ресурс youtube.com
-│   └── views.py                    # 33 Контроллеры курсов, уроков (с вызовом send_course_update_email.delay при обновлении реже раза в 4 часа) и подписки SubscriptionAPIView
+├── habits/                         # Приложение «Привычки» (CRUD привычек, публичные привычки и валидация по ТЗ)
+│   ├── migrations/                 # Папка миграций приложения в базе данных
+│   │   ├── 0001_initial.py         # Начальная миграция создания модели Habit
+│   │   └── __init__.py             # Инициализация пакета миграций приложения habits
+│   ├── __init__.py                 # Инициализация пакета приложения habits
+│   ├── admin.py                    # Регистрация модели Habit в административной панели Django с фильтрацией и поиском
+│   ├── apps.py                     # Конфигурация приложения habits
+│   ├── models.py                   # Модель БД Habit (место, время, действие, признак приятной/публичной привычки, периодичность, награда, длительность)
+│   ├── paginators.py               # Класс постраничной пагинации HabitPagination (вывод по 5 привычек на страницу)
+│   ├── permissions.py              # Кастомный класс прав доступа IsOwner (разрешает просмотр/изменение/удаление только владельцу)
+│   ├── serializers.py              # Сериализатор HabitSerializer с подключением комплексной валидации
+│   ├── tests.py                    # Модуль для будущих автотестов приложения habits
+│   ├── urls.py                     # Маршруты API привычек (список своих, публичных, создание, просмотр, обновление, удаление)
+│   ├── validators.py               # Валидатор validate_habit (проверка 120 сек, периодичности 1–7 дней, связей и вознаграждений)
+│   └── views.py                    # Generic-контроллеры CRUD для личных привычек и просмотра списка публичных привычек
 │
-├── users/                          # 30.1 Приложение «Пользователи» (Кастомная модель, профиль, авторизация и платежи)
-│   ├── fixtures/                   # 31 Директория для хранения фикстур приложения users
-│   │   └── groups.json             # 31 Выгруженная фикстура группы модераторов (moders)
-│   ├── management/                 # 30.2 Пакет для пользовательских management-команд Django
-│   ├── migrations/                 # 33 Папка миграций пользователей в базе данных
-│   │   ├── 0001_initial.py                                                      # 30.1 Начальная миграция создания модели пользователя
-│   │   ├── 0002_alter_user_options_remove_user_username_user_avatar_and_more.py # 30.1 Миграция настройки авторизации по email и доп. полей профиля
-│   │   ├── 0003_payment.py                                                      # 30.2 Миграция создания модели платежей Payment
-│   │   ├── 0004_payment_payment_link_payment_session_id_and_more.py             # 32.2 Миграция добавления полей session_id и payment_link в модель Payment
-│   │   ├── 0005_alter_payment_id_alter_user_id.py                               # 33 Миграция синхронизации первичных ключей моделей Payment и User
-│   │   └── __init__.py                                                          # 30.1 Инициализация пакета миграций приложения users
-│   ├── __init__.py                 # 30.1 Инициализация пакета приложения users
-│   ├── admin.py                    # 30.2 Регистрация моделей User и Payment в административной панели Django
-│   ├── apps.py                     # 30.1 Конфигурация приложения users
-│   ├── models.py                   # 32.2 Модели User и Payment (добавлены поля session_id и payment_link для хранения данных оплаты Stripe)
-│   ├── permissions.py              # 32.1 Кастомные классы прав доступа: IsModer (с has_object_permission), IsOwner и IsCurrentUser
-│   ├── serializers.py              # 31 Сериализаторы UserRegisterSerializer, UserSerializer, UserPublicSerializer и PaymentSerializer
-│   ├── services.py                 # 32.2 Сервисные функции интеграции со Stripe (create_stripe_product, create_stripe_price, create_stripe_session)
-│   ├── tasks.py                    # 33 Периодическая Celery-задача deactivate_inactive_users для блокировки пользователей (is_active=False), не заходивших более 30 дней
-│   ├── tests.py                    # 32.1 Автотесты APITestCase (AuthTestCase, UserProfileTestCase, PaymentTestCase) для всех эндпоинтов users
-│   ├── urls.py                     # 32.2 Маршруты JWT-токенов, CRUD пользователей, списка платежей и создания оплаты payments/create/
-│   └── views.py                    # 32.2 Контроллеры CRUD пользователей, списка платежей и создания платежа через Stripe (PaymentCreateAPIView)
+├── users/                          # Приложение «Пользователи» (Кастомная модель, регистрация и JWT-авторизация)
+│   ├── migrations/                 # Папка миграций пользователей в базе данных
+│   │   ├── 0001_initial.py         # Начальная миграция создания кастомной модели User
+│   │   └── __init__.py             # Инициализация пакета миграций приложения users
+│   ├── __init__.py                 # Инициализация пакета приложения users
+│   ├── admin.py                    # Регистрация кастомной модели User в админ-панели с поддержкой входа по email и поля tg_chat_id
+│   ├── apps.py                     # Конфигурация приложения users
+│   ├── models.py                   # Кастомная модель User (авторизация по email, поле tg_chat_id) и менеджер UserManager
+│   ├── serializers.py              # Сериализатор UserRegisterSerializer для регистрации и хеширования пароля
+│   ├── tests.py                    # Модуль для будущих автотестов приложения users
+│   ├── urls.py                     # Маршруты регистрации (register/) и получения/обновления JWT-токенов (login/, token/refresh/)
+│   └── views.py                    # Контроллер UserCreateAPIView для регистрации новых пользователей
 │
-├── htmlcov/                        # 32.1 Сохраненный HTML-отчет о проверке покрытия кода тестами (coverage html)
-├── media/                          # 30.1 Динамическая папка проекта (Загружаемые медиафайлы)
-├── .coverage                       # 32.1 Служебный файл с результатами замера покрытия тестами
-├── .env.sample                     # 33 Шаблон файла с переменными окружения (добавлены CELERY_BROKER_URL, CELERY_RESULT_BACKEND и настройки EMAIL_*)
-├── .gitignore                      # 30.1 Список файлов и папок, игнорируемых системой Git
-├── manage.py                       # 30.1 Главный управляющий скрипт Django-проекта
-├── payments_fixture.json           # 30.2 Фикстура с выгруженными тестовыми данными модели Payment
-├── pyproject.toml                  # 33 Конфигурационный файл Poetry со списком зависимостей (добавлены celery, redis, django-celery-beat и eventlet)
-├── poetry.lock                     # 33 Зафиксированные версии установленных библиотек Poetry
-└── README.md                       # 33 Документация проекта с описанием настройки и запуска Redis, Celery Worker и Celery Beat
+├── .env                            # Файл с секретными переменными окружения (ключи Django, параметры доступа к PostgreSQL)
+├── .env.sample                     # Шаблон файла с переменными окружения для репозитория
+├── .gitignore                      # Список служебных файлов и папок, игнорируемых системой Git
+├── manage.py                       # Главный управляющий скрипт Django-проекта
+├── pyproject.toml                  # Конфигурационный файл Poetry со списком зависимостей (Django, DRF, SimpleJWT, CORS, drf-yasg)
+├── poetry.lock                     # Зафиксированные версии установленных библиотек Poetry
+└── README.md                       # Документация проекта
 
 ```
 ### Основные команды
@@ -310,6 +293,10 @@ Ctrl + C
 
 
 
+http://127.0.0.1:8000/admin/
+http://127.0.0.1:8000/users/
+http://127.0.0.1:8000/habits/
+
 
 #### Устанавливаем три библиотеки в Python-проект на базе Django через менеджера зависимостей Poetry
 #### - djangorestframework-simplejwt
@@ -324,3 +311,15 @@ python manage.py migrate
 
 #### Создаём новое приложение (модуль) habits со стандартной структурой папок и файлов
 python manage.py startapp habits
+
+#### Понижаем версию Django в проекте до 5.2 (LTS-версия), чтобы django-celery-beat установился
+poetry add "django>=5.2,<6.0" celery redis django-celery-beat requests eventlet
+
+#### Устанавливаем библиотеки для асинхронного выполнения фоновых задач по расписанию и отправки внешних HTTP-запросов
+#### - celery
+#### - redis
+#### - django-celery-beat
+#### - requests
+#### - eventlet
+poetry add celery redis django-celery-beat requests eventlet
+
