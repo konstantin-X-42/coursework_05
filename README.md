@@ -335,6 +335,10 @@ celery -A config beat -l info
 
 #### Запускаем интерактивную консоль Python с загруженным контекстом и настройками Django-проекта
 python manage.py shell
-#### Ввеcnb в консоль по очереди две строчки
+#### Ввеcти в консоль по очереди две строчки тест отправки сообщения ботом в акаунт телеграмм
 from habits.services import send_telegram_message
 send_telegram_message('1016577309', 'Тестовое сообщение от SkeyCreziBot!')
+
+#### Установка инструментов для проверки покрытия тестами и PEP 8
+poetry add --group dev coverage flake8
+
