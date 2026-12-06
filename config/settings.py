@@ -22,6 +22,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # Сторонние библиотеки
+    'rest_framework',
+    'rest_framework_simplejwt',
+    'corsheaders',
+    'drf_yasg',
+
+    # Мои приложения
     'rest_framework',
     'users',
 ]
@@ -106,5 +113,18 @@ MAILERS = {
     },
 }
 
-
+# Указываем кастомную модель пользователя
 AUTH_USER_MODEL = 'users.User'
+
+# Настройки Django REST Framework
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',  # По умолчанию закрываем все эндпоинты
+    ]
+}
+
+# Настройки CORS (пока разрешаем все для разработки, позже вынесем в .env)
+CORS_ALLOW_ALL_ORIGINS = True
