@@ -8,7 +8,7 @@ def send_telegram_message(chat_id: str, text: str) -> None:
     if not token or not chat_id:
         return
 
-    url = f'https://telegram.org{token}/sendMessage'
+    url = f'https://api.telegram.org/bot{token}/sendMessage'
     params = {
         'chat_id': chat_id,
         'text': text,

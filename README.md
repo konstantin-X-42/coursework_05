@@ -323,3 +323,18 @@ poetry add "django>=5.2,<6.0" celery redis django-celery-beat requests eventlet
 #### - eventlet
 poetry add celery redis django-celery-beat requests eventlet
 
+#### Запускаем локальный сервер Redis через ярлык в Windows (в новой вкладке терминала)
+Start-Process "C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\redis-server.lnk"
+
+#### В двух отдельных вкладках терминала PyCharm (при запущенном Redis-сервере):
+#### Вкладка 1 (Celery Worker)
+celery -A config worker -l info -P eventlet
+
+#### Вкладка 2 (Celery Beat)
+celery -A config beat -l info
+
+#### Запускаем интерактивную консоль Python с загруженным контекстом и настройками Django-проекта
+python manage.py shell
+#### Ввеcnb в консоль по очереди две строчки
+from habits.services import send_telegram_message
+send_telegram_message('1016577309', 'Тестовое сообщение от SkeyCreziBot!')
