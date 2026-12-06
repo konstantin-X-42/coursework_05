@@ -30,6 +30,7 @@ INSTALLED_APPS = [
 
     # Мои приложения
     'users',
+    'habits',
 ]
 
 
