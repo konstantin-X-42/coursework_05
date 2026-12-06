@@ -317,4 +317,10 @@ Ctrl + C
 #### - drf-yasg
 poetry add djangorestframework-simplejwt django-cors-headers drf-yasg
 
+#### Создаём миграци
+python manage.py makemigrations
+python manage.py migrate
 
+
+#### Создаём новое приложение (модуль) habits со стандартной структурой папок и файлов
+python manage.py startapp habits
