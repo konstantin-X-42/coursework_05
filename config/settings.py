@@ -3,8 +3,6 @@ from pathlib import Path
 from dotenv import load_dotenv
 from datetime import timedelta
 
-
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
@@ -12,10 +10,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-
-
 ALLOWED_HOSTS = []
-
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -37,8 +32,6 @@ INSTALLED_APPS = [
     'habits',
 ]
 
-
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'corsheaders.middleware.CorsMiddleware',  # <-- Добавил для работы CORS
@@ -51,8 +44,6 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'config.urls'
-
-
 
 TEMPLATES = [
     {
@@ -71,19 +62,16 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',  # БЗ PostgresSQL
-        'NAME': os.getenv('NAME'),                  # импорт из .env
-        'USER': os.getenv('USER'),                  # импорт из .env
-        'PASSWORD': os.getenv('PASSWORD'),          # импорт из .env
-        'HOST': os.getenv('HOST'),                  # импорт из .env
-        'PORT': os.getenv('PORT'),                  # импорт из .env
+        'NAME': os.getenv('NAME'),  # импорт из .env
+        'USER': os.getenv('USER'),  # импорт из .env
+        'PASSWORD': os.getenv('PASSWORD'),  # импорт из .env
+        'HOST': os.getenv('HOST'),  # импорт из .env
+        'PORT': os.getenv('PORT'),  # импорт из .env
     }
 }
-
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -100,28 +88,22 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 LANGUAGE_CODE = 'en-us'
 
 # часовой пояс
 TIME_ZONE = 'Europe/Moscow'
 
-
 USE_I18N = True
 
 USE_TZ = True
 
-
 STATIC_URL = 'static/'
-
 
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
-
-
 
 # Указываем кастомную модель пользователя
 AUTH_USER_MODEL = 'users.User'
@@ -141,10 +123,6 @@ CORS_ALLOWED_ORIGINS = os.getenv(
     'CORS_ALLOWED_ORIGINS',
     'http://127.0.0.1:8000,http://localhost:8000'
 ).split(',')
-
-
-
-
 
 # Настройки Celery и Redis
 CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL', 'redis://127.0.0.1:6379/0')

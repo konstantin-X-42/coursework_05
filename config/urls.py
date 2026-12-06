@@ -26,10 +26,7 @@ urlpatterns = [
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
 ]
 
-
-
-#-----до документации--
-
+# -----до документации--
 
 
 # from django.contrib import admin

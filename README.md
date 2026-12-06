@@ -342,3 +342,10 @@ send_telegram_message('1016577309', 'Тестовое сообщение от Sk
 #### Установка инструментов для проверки покрытия тестами и PEP 8
 poetry add --group dev coverage flake8
 
+
+#### Запуск тестов, проверка покрытия
+coverage run --source='.' manage.py test
+coverage report -m
+
+#### Форматер текста PEP 8
+flake8 --max-line-length=119 --exclude=migrations,.venv
