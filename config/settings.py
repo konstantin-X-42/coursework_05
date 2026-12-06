@@ -29,13 +29,13 @@ INSTALLED_APPS = [
     'drf_yasg',
 
     # Мои приложения
-    'rest_framework',
     'users',
 ]
 
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware',  # <-- Добавил для работы CORS
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
