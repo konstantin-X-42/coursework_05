@@ -104,6 +104,7 @@ poetry add djangorestframework-simplejwt django-cors-headers drf-yasg
 
 #### Создаём миграци
 python manage.py makemigrations
+
 python manage.py migrate
 
 #### Создаём новое приложение (модуль) habits со стандартной структурой папок и файлов
@@ -141,6 +142,7 @@ Ctrl + C
 python manage.py shell
 #### Ввеcти в консоль по очереди две строчки тест отправки сообщения ботом в акаунт телеграмм
 from habits.services import send_telegram_message
+
 send_telegram_message('1016577309', 'Тестовое сообщение от SkeyCreziBot!')
 
 #### Установка инструментов для проверки покрытия тестами и PEP 8
@@ -148,6 +150,7 @@ poetry add --group dev coverage flake8
 
 #### Запуск тестов, проверка покрытия
 coverage run --source='.' manage.py test
+
 coverage report -m
 
 #### Форматер текста PEP 8
